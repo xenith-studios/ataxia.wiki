@@ -1,3 +1,1 @@
-This is a forked repository. Have a look at
-        "xenith's ataxia wiki":/xenith/ataxia
-        for more information.
+This is the canonical wiki for the Ataxia Engine. Please make all changes here.
