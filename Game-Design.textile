@@ -2,20 +2,22 @@ Most of these questions are from Nick Gammon, posted on his "forums":http://www.
 
 h2. Terminology
 
-* Entity: An entity is some object that exists within the engine. Some entities are visible in the game world, such as an objects, npcs (or agents), rooms, players, etc. Some entities are not visible in the game world and only have representation within the engine (such as timers).
-* EID: Entity ID. Every entity has a unique identifier attached to it.
-* Object: An object, also called an item, is a physical object that exists in the game world. This can be anything from a sword or bag to a full-sized room.
+* Entity: An entity is some object that exists within the engine. Some entities are visible in the game world, such as objects, agents, rooms, players, etc. Some entities are not visible in the game world and only have representation within the engine, such as timers and threads.
+* EID: Entity ID. Every entity has a unique identifier attached to it. This is an internal identifier, so it is usually fairly cryptic.
+* Object: An object is a physical entity that exists in the game world. This can be anything from a sword or bag up to a full-sized room.
+* OID: Object ID. Every object has a unique identifier. This is an external identifier, designed to be fairly human-readable. 
 * Agent: An agent is some "being" that interacts with the world. Specific examples include players and npcs.
-* Region: The top-level hierarchical organizational construct for the game world. Also includes the concept of a sub-region. A region is a collection of coordinates, an overworld.
-* Zone: The mid-level organizational structure for the game world. Also includes the concept of a sub-zone. A zone is a collection of rooms. Think of a classic mud "area".
+* Region: The top-level hierarchical organizational construct for the game world. A region is a collection of coordinates on the game grid. Regions can contain other sub-regions.
+* Zone: The mid-level organizational structure for the game world. A zone is a collection of rooms. Analogous to a classic mud "area". A zone can contain other sub-zones.
 * Room: The lowest-level organizational structure for the game world. A container object.
-* Reset: 
+* Reset: A timer that creates or destroys objects or agents at a specific interval or on a specific trigger.
+* Trigger: A timer that triggers on a specific event that causes a specific action to occur.
 
 h1. General Design
 
 h2. The World
 
-The mud will be separated into three main types of "areas": Regions, zones, and rooms. Regions will be built on a coordinate grid. Zones will be collections of rooms. Rooms will be container objects.
+The game world will be separated into three main types of "areas": Regions, zones, and rooms. Regions will be built on a coordinate grid. Zones will be collections of rooms. Rooms will be container objects.
 
 h3. Region
 
@@ -33,9 +35,9 @@ Zones are collections of rooms laid out upon a grid.
 
 h3. Room
 
-At the core, a room is basically a specialized container object. Each room can have a number of exits that can link either between rooms or between a room and a point on the grid (called the attachment point).
+At the core, a room is basically a specialized container object. Each room can have a number of exits that can link either between rooms or between a room and a point on the main game grid (called the attachment point).
 
-A room can be used for things such as buildings, caves, etc. A room, unlike a location on the grid, can have a custom description written for it (within reason).
+A room can be used for things such as buildings, caves, etc. A room, unlike a coordinate on the grid, can have a custom description written for it (within reason).
 
 h3. Resets / repops
 
