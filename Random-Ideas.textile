@@ -32,6 +32,8 @@ h1. Ideas
 ** Engine-data in Obj-C variables?
 ** Player and world data (rooms, npcs) in Lua variables?
 *** Obj-C handles saving/loading data and converts into lua objectspace
+* Layered networking design
+** Data -> Protocol Layer -> Telnet layer -> compression layer -> SSL layer (etc)
 
 h1. Object hierarchy notes
 * Property-based system
