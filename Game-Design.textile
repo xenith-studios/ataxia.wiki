@@ -12,6 +12,8 @@ h2. Terminology
 * Room: The lowest-level organizational structure for the game world. A container object.
 * Reset: A timer that creates or destroys objects or agents at a specific interval or on a specific trigger.
 * Trigger: A timer that triggers on a specific event that causes a specific action to occur.
+* Timer: A timer emits an event when activated (for instance, when the countdown reaches zero). This event will generally activate a trigger.
+* Event: Events are emitted by timers, triggers, player actions, etc. Many things can listen for emitted events. For example, a trap can listen for a "player enters the room" event to trigger it's effect.
 
 h1. General Design
 
@@ -44,8 +46,8 @@ h3. Resets / repops
 The reset system will be a combination approach. There are three different types of resets:
 
 # Static resets
-** These specify agents that should always load in a specific location and will generally stay in that location.
-** Static reset agents are loaded when the area loads and will stay around until killed.
+** These specify agents that should always load in a specific location and will (usually) stay in that location.
+** Static reset agents are loaded when the area loads and will stay around until killed or the area is unloaded.
 ** Static resets specify a respawn interval. After dying, the agent will respawn in the location after the interval.
 ** Ex: NPC shopkeeper, lair boss and minions. Can also be used to specify agents such as city guards that will walk a specific path or wander in a certain area
 # Dynamic resets
@@ -55,7 +57,7 @@ The reset system will be a combination approach. There are three different types
 ** Dynamic resets can also be attached to an area, i.e. region, zone, or group of rooms (specified by room taxonomy system)
 ** Ex: Wandering monsters
 # Object resets
-** Reset any game object, such as resources and objects.
+** Spawn any game object, such as resources or items.
 ** Each object will have a respawn timer and respawn after the given interval.
 ** ==<small><em>(Should this be a separate type of reset? Should we just roll objects into static and dynamic resets?)</em></small>==
 
@@ -63,13 +65,17 @@ h3. Geography
 
 * Terrain taxonomy/terrain type
 
-How is your virtual world organised? Is it Earth-like with continents or seas? Science-fiction where each town is on a different planet? Where are the towns? What is the purpose of each one? How do you travel from one to another?
+Ataxia will be able to support multiple planets, multiple continents, etc. Anywhere from a small 1000 room world up to 100k worlds with 10 different planets.
 
-Is there weather? What does it affect?
+There will be a terrain taxonomy system.
 
-Is there day/night? What does that affect? Are shops open all the time?
+* Weather
 
-Do players need to carry torches (light sources) inside parts of the world in order to "see"? How long do they last? Where do they get them?
+There will be an extensible weather system. It will be able to range anywhere from a basic rain/sunny to a large world-wide weather pattern generator that can generate multiple types of storms/weather patterns.
+
+* Time
+
+There will be a fairly simple time system. You will generally have simple day and night. The time speed can generally be specified per-game, even per-planet (for multi-planet games). There will, of course, be a light/dark system, where you would need lanterns/torches/magic/etc to see in the dark.
 
 h2. Scripting
 
