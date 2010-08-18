@@ -1,0 +1,79 @@
+h1. Ideas
+* Database for storage
+** Document-oriented DB - MongoDB
+** Possibly support SQL
+* Area files
+** Areas defined in YAML (or similar markup language)
+** Area files defined in Lua?
+** NPCs defined in scripts?
+** NPC templates
+* Objective-C
+* ZMP, MCCP?
+** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
+** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
+* Lua for scripting
+** One Lua_State per character, plus 1 for the engine
+** Lua bridges
+*** LuaCore: "http://gusmueller.com/lua/":http://gusmueller.com/lua/
+*** LuaObjC: "http://luaforge.net/projects/luaobjc":http://luaforge.net/projects/luaobjc
+** Other Lua resources
+*** "http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html":http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html
+*** "http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/":http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/
+*** "http://richard.giliam.net/?p=78":http://richard.giliam.net/?p=78
+*** "Lua multimethods: http://luaforge.net/projects/multimethods/":http://luaforge.net/projects/multimethods/
+* All commands are scripts except for a few core commands
+* Multithreaded?
+** Network thread for handing communication
+** Kenel thread for engine (for handling game state, npc updates, etc) and time (ticks)
+** Lua thread for dedicated interpreter (so run-away scripts don't hang game)
+** Where to put slow, blocking actions (DNS calls, etc)?
+* Agents and OIDs instead of mobs and vnums
+* Variables spaces
+** Engine-data in Obj-C variables?
+** Player and world data (rooms, npcs) in Lua variables?
+*** Obj-C handles saving/loading data and converts into lua objectspace
+
+h1. Object hierarchy notes
+* Property-based system
+** Properties define functionality (lightsource, weapon, door, etc)
+** Property list is dictionary of string->object pairs
+** Property objects encapsulate data/methods
+* Template objects/archetypes
+* Objects all defined in scripts? or YAML?
+
+h1. NPC notes
+* Template-based system
+** Forms (animal, humanoid, plant, skeleton, etc)?
+** Example: npc object contains pointer to species object which defines species data (name, immunities, etc)
+* NPC taxonomy
+
+h1. Area/room notes
+* Still many questions to be answered here:
+* Regions are top-level
+** Regions can have subregions (mountain range region encased in continental region encased in planetary region)
+* Zones belong to regions
+** "Traditional area"
+** City, dungeon, mountain path
+** Generally used for a higher-level of detail than region
+*** Ex: Mountain region has a path zone through it
+* Rooms are container objects
+** Generally placed as objects on the coordinate grid inside of a zone
+** Ex: building inside a city
+* Mainly coordinate-based roomless system
+** Rooms can be placed in sequence inside zone for dungeon effect, if necessary
+** Room taxonomy? ("Terrain type")
+
+h1. General functionality
+* System of event hooks (before_event, on_event, after_event)
+** Sent to every object when events happen
+** Objects knows how to handle own events
+** Objects ignore events they can't handle
+* Event-driven system?
+
+h1. Design Notes
+
+obj-c telnet server:
+Implementing generic telnet: "http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet":http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet
+NSRunLoop?
+
+obj-c mud engine:
