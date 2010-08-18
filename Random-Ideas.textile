@@ -7,6 +7,7 @@ h1. Ideas
 ** Area files defined in Lua?
 ** NPCs defined in scripts?
 ** NPC templates
+** Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
 * Objective-C
 * ZMP, MCCP?
 ** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
