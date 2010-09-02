@@ -1,22 +1,26 @@
 h1. Ideas
 * Database for storage
 ** Document-oriented DB - MongoDB
+*** GoMongo: "http://github.com/mikejs/gomongo"
 ** Possibly support SQL
+* Mongrel2 for built-in webserver?
 * Area files
 ** Areas defined in YAML (or similar markup language)
 ** Area files defined in Lua?
 ** NPCs defined in scripts?
 ** NPC templates
 ** Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
-* Objective-C
+* Written in Go (change from Obj-C, not definite yet)
 * ZMP, MCCP?
 ** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
 ** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
+** ATCP2/GCMP: "http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107"
 * Lua for scripting
 ** One Lua_State per character, plus 1 for the engine
 ** Lua bridges
 *** LuaCore: "http://gusmueller.com/lua/":http://gusmueller.com/lua/
 *** LuaObjC: "http://luaforge.net/projects/luaobjc":http://luaforge.net/projects/luaobjc
+*** GoLua: "http://github.com/afitz/golua"
 ** Other Lua resources
 *** "http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html":http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html
 *** "http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/":http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/
