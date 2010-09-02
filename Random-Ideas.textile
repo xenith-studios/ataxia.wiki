@@ -1,7 +1,7 @@
 h1. Ideas
 * Database for storage
 ** Document-oriented DB - MongoDB
-*** GoMongo: "http://github.com/mikejs/gomongo"
+*** GoMongo: "http://github.com/mikejs/gomongo":http://github.com/mikejs/gomongo
 ** Possibly support SQL
 * Mongrel2 for built-in webserver?
 * Area files
@@ -14,13 +14,13 @@ h1. Ideas
 * ZMP, MCCP?
 ** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
 ** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
-** ATCP2/GCMP: "http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107"
+** ATCP2/GCMP: "http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107":http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107
 * Lua for scripting
 ** One Lua_State per character, plus 1 for the engine
 ** Lua bridges
 *** LuaCore: "http://gusmueller.com/lua/":http://gusmueller.com/lua/
 *** LuaObjC: "http://luaforge.net/projects/luaobjc":http://luaforge.net/projects/luaobjc
-*** GoLua: "http://github.com/afitz/golua"
+*** GoLua: "http://github.com/afitz/golua":http://github.com/afitz/golua
 ** Other Lua resources
 *** "http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html":http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html
 *** "http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/":http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/
