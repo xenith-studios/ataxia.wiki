@@ -10,7 +10,7 @@ h1. Ideas
 ** NPCs defined in scripts?
 ** NPC templates
 ** Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
-* Written in Go (change from Obj-C, not definite yet)
+* Written in Go
 * ZMP, MCCP?
 ** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
 ** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
@@ -18,25 +18,21 @@ h1. Ideas
 * Lua for scripting
 ** One Lua_State per character, plus 1 for the engine
 ** Lua bridges
-*** LuaCore: "http://gusmueller.com/lua/":http://gusmueller.com/lua/
-*** LuaObjC: "http://luaforge.net/projects/luaobjc":http://luaforge.net/projects/luaobjc
 *** GoLua: "http://github.com/afitz/golua":http://github.com/afitz/golua
 ** Other Lua resources
-*** "http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html":http://fourdman.blogspot.com/2009/06/cocolua-lua-objective-c.html
-*** "http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/":http://www.fromconcentratesoftware.com/2006/03/27/lua-and-objective-c-the-missing-info/
 *** "http://richard.giliam.net/?p=78":http://richard.giliam.net/?p=78
 *** "Lua multimethods: http://luaforge.net/projects/multimethods/":http://luaforge.net/projects/multimethods/
 * All commands are scripts except for a few core commands
-* Multithreaded?
+* -Multithreaded?- Due to the nature of Go, this is no longer a concern. Goroutines are easy and plentiful.
 ** Network thread for handing communication
 ** Kenel thread for engine (for handling game state, npc updates, etc) and time (ticks)
 ** Lua thread for dedicated interpreter (so run-away scripts don't hang game)
 ** Where to put slow, blocking actions (DNS calls, etc)?
 * Agents and OIDs instead of mobs and vnums
 * Variables spaces
-** Engine-data in Obj-C variables?
-** Player and world data (rooms, npcs) in Lua variables?
-*** Obj-C handles saving/loading data and converts into lua objectspace
+** Engine-data in Go objectspace
+** Player and world data (rooms, npcs) in Lua objectspace?
+*** Go handles saving/loading data and converts into lua objectspace
 * Layered networking design
 ** Data -> Data Protocol Layer (ex. ATCP2, ZMP, etc) -> Telnet layer -> compression layer (MCCP) -> SSL layer -> TCP layer
 
@@ -79,8 +75,4 @@ h1. General functionality
 
 h1. Design Notes
 
-obj-c telnet server:
 Implementing generic telnet: "http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet":http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet
-NSRunLoop?
-
-obj-c mud engine:
