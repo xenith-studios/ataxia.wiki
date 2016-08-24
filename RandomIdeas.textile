@@ -1,38 +1,34 @@
 h1. Ideas
-* Database for storage
-** Document-oriented DB - MongoDB
-*** GoMongo: "http://github.com/mikejs/gomongo":http://github.com/mikejs/gomongo
-** Possibly support SQL
-* Mongrel2 for built-in webserver?
+* Database for storage?
+** Some embedded DB like the rust equivalent of BoltDB?
+** Sqlite?
 * Area files
 ** Areas defined in YAML (or similar markup language)
 ** Area files defined in Lua?
-** NPCs defined in scripts?
+** NPCs defined in scripts or YAML?
 ** NPC templates
 ** Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
-* Written in Go
 * ZMP, MCCP?
 ** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
 ** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
 ** ATCP2/GCMP: "http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107":http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107
 * Lua for scripting
-** One Lua_State per character, plus 1 for the engine
+** One Lua_State per character, plus 1 for the engine?
 ** Lua bridges
-*** GoLua: "http://github.com/afitz/golua":http://github.com/afitz/golua
 ** Other Lua resources
 *** "http://richard.giliam.net/?p=78":http://richard.giliam.net/?p=78
 *** "Lua multimethods: http://luaforge.net/projects/multimethods/":http://luaforge.net/projects/multimethods/
 * All commands are scripts except for a few core commands
-* -Multithreaded?- Due to the nature of Go, this is no longer a concern. Goroutines are easy and plentiful.
-** Network thread for handing communication
-** Kenel thread for engine (for handling game state, npc updates, etc) and time (ticks)
-** Lua thread for dedicated interpreter (so run-away scripts don't hang game)
+* Multithreaded
+** Kenel/main thread for engine (for handling game state, npc updates, etc) and time (ticks)
+** Network thread for handing communication (event loop for async i/o)
+** Lua thread for dedicated interpreter (so run-away scripts don't hang game)?
 ** Where to put slow, blocking actions (DNS calls, etc)?
 * Agents and OIDs instead of mobs and vnums
 * Variables spaces
-** Engine-data in Go objectspace
+** Engine-data in Rust objectspace
 ** Player and world data (rooms, npcs) in Lua objectspace?
-*** Go handles saving/loading data and converts into lua objectspace
+*** Rust handles saving/loading data and converts into lua objectspace
 * Layered networking design
 ** Data -> Data Protocol Layer (ex. ATCP2, ZMP, etc) -> Telnet layer -> compression layer (MCCP) -> SSL layer -> TCP layer
 
@@ -72,6 +68,16 @@ h1. General functionality
 ** Objects knows how to handle own events
 ** Objects ignore events they can't handle
 * Event-driven system?
+
+h1. Settings/lore notes
+* Modern fantasy
+* Low magic (start off as no magic, must rediscover magic?)
+** Magic is not flashy, very subtle, but can be powerful
+* Ages
+** Age of Creation
+** Age of Strife(?)
+** Age of Legends
+** Age of Legacy <-- game starts here?
 
 h1. Design Notes
 
