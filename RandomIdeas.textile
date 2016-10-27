@@ -31,6 +31,12 @@ h1. Ideas
 *** Rust handles saving/loading data and converts into lua objectspace
 * Layered networking design
 ** Data -> Data Protocol Layer (ex. ATCP2, ZMP, etc) -> Telnet layer -> compression layer (MCCP) -> SSL layer -> TCP layer
+* Proxy process
+** All players connect to proxy, proxy manages player sockets.
+** Proxy communicates to engine process via some data protocol (protobuf, gRPC, json, etc)
+** This allows engine to only need to implement a single advanced protocol (https://github.com/mudcoders/ump can be an example)
+** Proxy can implement telnet, web sockets, etc. for different types of clients
+** Example: https://github.com/evennia/evennia/wiki/Portal-And-Server
 
 h1. Object hierarchy notes
 * Property-based system
