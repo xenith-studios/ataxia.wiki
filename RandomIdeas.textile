@@ -36,6 +36,7 @@ h1. Ideas
 ** Proxy communicates to engine process via some data protocol (protobuf, gRPC, json, etc)
 ** This allows engine to only need to implement a single advanced protocol (https://github.com/mudcoders/ump can be an example)
 ** Proxy can implement telnet, web sockets, etc. for different types of clients
+** This allows us to greatly simplify hotboot/copyover process. Engine doesn't need to worry about maintaining sockets anymore, the proxy tracks it and reconnects each player socket to the engine after it restarts. Don't even necessarily need the engine to exec itself, can just let process shutdown and reboot (let the startup/supervisor script handle that!)
 ** Example: https://github.com/evennia/evennia/wiki/Portal-And-Server
 
 h1. Object hierarchy notes
