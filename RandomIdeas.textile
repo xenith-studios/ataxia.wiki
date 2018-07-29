@@ -7,11 +7,6 @@ h1. Ideas
 ** Area files defined in Lua?
 ** NPCs defined in scripts or YAML?
 ** NPC templates
-** Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
-* ZMP, MCCP?
-** ZMP: "http://zmp.sourcemud.org/spec.shtml":http://zmp.sourcemud.org/spec.shtml
-** MCCP: "http://mccp.smaugmuds.org/":http://mccp.smaugmuds.org/
-** ATCP2/GCMP: "http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107":http://www.mudstandards.org/forum/viewtopic.php?f=7&t=107
 * Lua for scripting
 ** One Lua_State per character, plus 1 for the engine?
 ** Lua bridges
@@ -33,13 +28,14 @@ h1. Ideas
 ** Data -> Data Protocol Layer (ex. ATCP2, ZMP, etc) -> Telnet layer -> compression layer (MCCP) -> SSL layer -> TCP layer
 * Proxy process
 ** All players connect to proxy, proxy manages player sockets.
-** Proxy communicates to engine process via some data protocol (protobuf, gRPC, json, etc)
+** Proxy communicates to engine process via some data protocol (gRPC/protobuf, capnproto, thrift, etc)
 ** This allows engine to only need to implement a single advanced protocol (https://github.com/mudcoders/ump can be an example)
 ** Proxy can implement telnet, web sockets, etc. for different types of clients
 ** This allows us to greatly simplify hotboot/copyover process. Engine doesn't need to worry about maintaining sockets anymore, the proxy tracks it and reconnects each player socket to the engine after it restarts. Don't even necessarily need the engine to exec itself, can just let process shutdown and reboot (let the startup/supervisor script handle that!)
-** Example: https://github.com/evennia/evennia/wiki/Portal-And-Server
+** Examples: https://github.com/evennia/evennia/wiki/Portal-And-Server and http://evennia.blogspot.com/2018/01/kicking-into-gear-from-distance.html
 
 h1. Object hierarchy notes
+* Entity-component system (ECS)
 * Property-based system
 ** Properties define functionality (lightsource, weapon, door, etc)
 ** Property list is dictionary of string->object pairs
@@ -85,7 +81,6 @@ h1. Settings/lore notes
 ** Age of Strife(?)
 ** Age of Legends
 ** Age of Legacy <-- game starts here?
+* Big cities are bastions of civilization (safe zones), the farther you get from the cities the more dangerous the world gets.
 
 h1. Design Notes
-
-Implementing generic telnet: "http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet":http://awemud.sourceforge.net/wiki/Home/Projects/ZMP/Implementing+Telnet
