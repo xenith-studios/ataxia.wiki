@@ -1,45 +1,35 @@
 h1. Ideas
-* Database for storage?
-** Some embedded DB like the rust equivalent of BoltDB?
-** Sqlite?
+* Database for storage
+** SQLite (or PostgreSQL)
+** Maybe a K/V store of some kind?
 * Area files
 ** Areas defined in YAML (or similar markup language)
-** Area files defined in Lua?
 ** NPCs defined in scripts or YAML?
-** NPC templates
+** NPC definitions as templates?
 * Lua for scripting
-** One Lua_State per character, plus 1 for the engine?
+** One Lua_State per thread
 ** Lua bridges
-** Other Lua resources
-*** "http://richard.giliam.net/?p=78":http://richard.giliam.net/?p=78
-*** "Lua multimethods: http://luaforge.net/projects/multimethods/":http://luaforge.net/projects/multimethods/
-* All commands are scripts except for a few core commands
+*** "rlua":https://github.com/kyren/rlua
+* All commands are lua scripts except for a few built-in commands
 * Multithreaded
-** Kenel/main thread for engine (for handling game state, npc updates, etc) and time (ticks)
-** Network thread for handing communication (event loop for async i/o)
-** Lua thread for dedicated interpreter (so run-away scripts don't hang game)?
+** Main thread for engine (for handling game input, game state, npc updates, etc) and time (ticks)
+** Network thread for handing communication (event loop for async i/o), might be implemented as a threadpool
+** "Game" thread for non-time sensitive background events (weather, etc)
 ** Where to put slow, blocking actions (DNS calls, etc)?
-* Agents and OIDs instead of mobs and vnums
 * Variables spaces
-** Engine-data in Rust objectspace
-** Player and world data (rooms, npcs) in Lua objectspace?
-*** Rust handles saving/loading data and converts into lua objectspace
-* Layered networking design
-** Data -> Data Protocol Layer (ex. ATCP2, ZMP, etc) -> Telnet layer -> compression layer (MCCP) -> SSL layer -> TCP layer
+** Game data in Rust data structures
+** Player and world data (rooms, npcs) in Lua data structures?
+*** Rust handles saving/loading data and converts into lua data structures
 * Proxy process
-** All players connect to proxy, proxy manages player sockets.
+** All players connect to proxy, proxy manages player communications.
 ** Proxy communicates to engine process via some data protocol (gRPC/protobuf, capnproto, thrift, etc)
 ** This allows engine to only need to implement a single advanced protocol (https://github.com/mudcoders/ump can be an example)
 ** Proxy can implement telnet, web sockets, etc. for different types of clients
-** This allows us to greatly simplify hotboot/copyover process. Engine doesn't need to worry about maintaining sockets anymore, the proxy tracks it and reconnects each player socket to the engine after it restarts. Don't even necessarily need the engine to exec itself, can just let process shutdown and reboot (let the startup/supervisor script handle that!)
+** This allows us to greatly simplify hotboot/copyover process. Engine doesn't need to worry about maintaining sockets anymore, the engine just reconnects to the proxy after it restarts. Don't even necessarily need the engine to exec itself, can just let process shutdown and reboot (let the startup/supervisor script handle that!)
 ** Examples: https://github.com/evennia/evennia/wiki/Portal-And-Server and http://evennia.blogspot.com/2018/01/kicking-into-gear-from-distance.html
 
 h1. Object hierarchy notes
 * Entity-component system (ECS)
-* Property-based system
-** Properties define functionality (lightsource, weapon, door, etc)
-** Property list is dictionary of string->object pairs
-** Property objects encapsulate data/methods
 * Template objects/archetypes
 * Objects all defined in scripts? or YAML?
 
@@ -57,7 +47,7 @@ h1. Area/room notes
 ** "Traditional area"
 ** City, dungeon, mountain path
 ** Generally used for a higher-level of detail than region
-*** Ex: Mountain region has a path zone through it
+*** Ex: Mountain region has a path zone through it (if path is important)
 * Rooms are container objects
 ** Generally placed as objects on the coordinate grid inside of a zone
 ** Ex: building inside a city
@@ -75,7 +65,7 @@ h1. General functionality
 h1. Settings/lore notes
 * Modern fantasy
 * Low magic (start off as no magic, must rediscover magic?)
-** Magic is not flashy, very subtle, but can be powerful
+** Magic is not flashy, very subtle, but can be powerful (like LOTR or Dresden)
 * Ages
 ** Age of Creation
 ** Age of Strife(?)
