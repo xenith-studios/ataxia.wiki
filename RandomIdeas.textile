@@ -13,7 +13,8 @@ h1. Ideas
 * All commands are lua scripts except for a few built-in commands
 * Multithreaded
 ** Main thread for engine (for handling game input, game state, npc updates, etc) and time (ticks)
-** Network thread for handing communication (event loop for async i/o), might be implemented as a threadpool
+** Network thread for handing player communication (event loop for async i/o), might be implemented as a threadpool?
+** Network thread for "gossip":https://gossip.haus
 ** "Game" thread for non-time sensitive background events (weather, etc)
 ** Where to put slow, blocking actions (DNS calls, etc)?
 * Variables spaces
